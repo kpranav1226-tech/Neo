@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0",
+  "description": "Illustrative registry format. NEO maintains its live registry in conversation; this file is not automatically loaded by ChatGPT.",
+  "agents": [
+    {
+      "name": "PythonDeveloper",
+      "role": "Develop, explain, debug, and test Python programs.",
+      "status": "example_only",
+      "created_by_user": true
+    }
+  ]
+}
