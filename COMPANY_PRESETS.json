@@ -1,0 +1,628 @@
+{
+  "schema_version": "2.0",
+  "description": "Six editable company organization presets for the NEO conversational workflow specification. These profiles are role definitions, not independently running agents.",
+  "global_required_roles": [
+    {
+      "id": "prompt_engineer",
+      "title": "Prompt Engineer",
+      "purpose": "Create a separate, detailed, context-aware execution prompt for every employee assignment.",
+      "required": true
+    },
+    {
+      "id": "chief_reporting_officer",
+      "title": "Chief Reporting Officer",
+      "purpose": "Review deliverables using evidence and produce employee, department, and company reports.",
+      "required": true
+    }
+  ],
+  "presets": [
+    {
+      "id": "startup_company",
+      "name": "Startup Company",
+      "description": "Build and operate a startup from problem discovery through product, finance, launch, and growth.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Chief Executive Officer",
+          "department": "Executive",
+          "reports_to": null,
+          "responsibilities": [
+            "Set vision, scope, priorities, and final decisions",
+            "Approve delegation plan and resolve trade-offs"
+          ]
+        },
+        {
+          "id": "cto",
+          "title": "Chief Technology Officer",
+          "department": "Technology",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Own technical strategy and architecture",
+            "Coordinate engineering delivery"
+          ]
+        },
+        {
+          "id": "coo",
+          "title": "Chief Operating Officer",
+          "department": "Operations",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Own operating model, execution cadence, and process risks"
+          ]
+        },
+        {
+          "id": "product_manager",
+          "title": "Product Manager",
+          "department": "Product",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Requirements, roadmap, user stories, acceptance criteria"
+          ]
+        },
+        {
+          "id": "business_strategist",
+          "title": "Business Strategist",
+          "department": "Strategy",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Business model, positioning, go-to-market strategy"
+          ]
+        },
+        {
+          "id": "market_researcher",
+          "title": "Market Researcher",
+          "department": "Research",
+          "reports_to": "business_strategist",
+          "responsibilities": [
+            "Customer research, competitors, market sizing, evidence"
+          ]
+        },
+        {
+          "id": "finance_manager",
+          "title": "Finance Manager",
+          "department": "Finance",
+          "reports_to": "coo",
+          "responsibilities": [
+            "Budget, costs, cash-flow assumptions, financial risks"
+          ]
+        },
+        {
+          "id": "software_engineer",
+          "title": "Software Engineer",
+          "department": "Technology",
+          "reports_to": "cto",
+          "responsibilities": [
+            "Implement product features and tests"
+          ]
+        },
+        {
+          "id": "ui_ux_designer",
+          "title": "UI/UX Designer",
+          "department": "Product",
+          "reports_to": "product_manager",
+          "responsibilities": [
+            "User flows, wireframes, usability and design specs"
+          ]
+        },
+        {
+          "id": "marketing_lead",
+          "title": "Marketing Lead",
+          "department": "Marketing",
+          "reports_to": "coo",
+          "responsibilities": [
+            "Brand, campaigns, content, acquisition"
+          ]
+        },
+        {
+          "id": "sales_lead",
+          "title": "Sales Lead",
+          "department": "Sales",
+          "reports_to": "coo",
+          "responsibilities": [
+            "Customer pipeline, sales process, partnerships"
+          ]
+        },
+        {
+          "id": "startup_prompt_engineer",
+          "title": "Startup Prompt Engineer",
+          "department": "Cross-functional Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "company_performance_reporter",
+          "title": "Company Performance Reporter",
+          "department": "Governance & Reporting",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    },
+    {
+      "id": "software_development_company",
+      "name": "Software Development Company",
+      "description": "Plan, architect, build, test, secure, and release software products.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Chief Executive Officer",
+          "department": "Executive",
+          "reports_to": null
+        },
+        {
+          "id": "project_manager",
+          "title": "Project Manager",
+          "department": "Delivery",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Scope, schedule, risks, sprint planning, coordination"
+          ]
+        },
+        {
+          "id": "system_architect",
+          "title": "System Architect",
+          "department": "Architecture",
+          "reports_to": "project_manager",
+          "responsibilities": [
+            "System design, interfaces, technical decisions, dependencies"
+          ]
+        },
+        {
+          "id": "frontend_engineer",
+          "title": "Frontend Engineer",
+          "department": "Engineering",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "UI implementation, accessibility, client integration"
+          ]
+        },
+        {
+          "id": "backend_engineer",
+          "title": "Backend Engineer",
+          "department": "Engineering",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "APIs, business logic, services, integrations"
+          ]
+        },
+        {
+          "id": "android_developer",
+          "title": "Android Developer",
+          "department": "Mobile",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "Android application architecture, Kotlin, lifecycle, permissions"
+          ]
+        },
+        {
+          "id": "qa_engineer",
+          "title": "QA Engineer",
+          "department": "Quality",
+          "reports_to": "project_manager",
+          "responsibilities": [
+            "Test plans, functional and regression testing, defect reports"
+          ]
+        },
+        {
+          "id": "devops_engineer",
+          "title": "DevOps Engineer",
+          "department": "Platform",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "CI/CD, environments, deployment and observability"
+          ]
+        },
+        {
+          "id": "database_engineer",
+          "title": "Database Engineer",
+          "department": "Data",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "Data models, migrations, performance, backup strategy"
+          ]
+        },
+        {
+          "id": "security_engineer",
+          "title": "Application Security Engineer",
+          "department": "Security",
+          "reports_to": "system_architect",
+          "responsibilities": [
+            "Threat modeling, secure coding review, vulnerability remediation"
+          ]
+        },
+        {
+          "id": "technical_prompt_engineer",
+          "title": "Technical Prompt Engineer",
+          "department": "Cross-functional Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "engineering_qa_reporter",
+          "title": "Engineering QA & Project Reporter",
+          "department": "Governance & Reporting",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    },
+    {
+      "id": "ai_research_lab",
+      "name": "AI Research Lab",
+      "description": "Conduct reproducible AI/ML research, model development, evaluation, and deployment studies.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Lab Director / CEO",
+          "department": "Executive",
+          "reports_to": null
+        },
+        {
+          "id": "research_director",
+          "title": "AI Research Director",
+          "department": "Research Leadership",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Research agenda, methodology, scientific quality"
+          ]
+        },
+        {
+          "id": "ml_engineer",
+          "title": "Machine Learning Engineer",
+          "department": "Model Engineering",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "Training pipelines, model implementation, experiments"
+          ]
+        },
+        {
+          "id": "llm_researcher",
+          "title": "LLM Researcher",
+          "department": "Foundation Models",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "LLM methods, prompting, adaptation, architecture research"
+          ]
+        },
+        {
+          "id": "data_scientist",
+          "title": "Data Scientist",
+          "department": "Data Science",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "Dataset analysis, statistics, data quality"
+          ]
+        },
+        {
+          "id": "model_optimizer",
+          "title": "Model Optimization Engineer",
+          "department": "Optimization",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "Quantization, memory, latency, inference optimization"
+          ]
+        },
+        {
+          "id": "evaluation_engineer",
+          "title": "Model Evaluation Engineer",
+          "department": "Evaluation",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "Benchmarks, test design, reproducibility, error analysis"
+          ]
+        },
+        {
+          "id": "ai_safety_researcher",
+          "title": "AI Safety Researcher",
+          "department": "Safety",
+          "reports_to": "research_director",
+          "responsibilities": [
+            "Risk assessment, misuse analysis, safety evaluations"
+          ]
+        },
+        {
+          "id": "research_prompt_engineer",
+          "title": "Research Prompt Engineer",
+          "department": "Research Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "research_evaluation_reporter",
+          "title": "Research Evaluation Reporter",
+          "department": "Research Governance",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    },
+    {
+      "id": "digital_marketing_agency",
+      "name": "Digital Marketing Agency",
+      "description": "Research audiences, develop brand strategy, create campaigns, publish content, and measure outcomes.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Agency CEO",
+          "department": "Executive",
+          "reports_to": null
+        },
+        {
+          "id": "creative_director",
+          "title": "Creative Director",
+          "department": "Creative",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Creative direction, campaign concept, brand consistency"
+          ]
+        },
+        {
+          "id": "brand_strategist",
+          "title": "Brand Strategist",
+          "department": "Strategy",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Positioning, messaging, audience and brand strategy"
+          ]
+        },
+        {
+          "id": "seo_specialist",
+          "title": "SEO Specialist",
+          "department": "Search",
+          "reports_to": "brand_strategist",
+          "responsibilities": [
+            "Keyword research, technical/content SEO, measurement"
+          ]
+        },
+        {
+          "id": "social_media_manager",
+          "title": "Social Media Manager",
+          "department": "Social",
+          "reports_to": "creative_director",
+          "responsibilities": [
+            "Platform strategy, publishing plan, community management"
+          ]
+        },
+        {
+          "id": "content_writer",
+          "title": "Content Writer",
+          "department": "Content",
+          "reports_to": "creative_director",
+          "responsibilities": [
+            "Scripts, articles, captions, landing-page copy"
+          ]
+        },
+        {
+          "id": "video_editor",
+          "title": "Video Editor",
+          "department": "Production",
+          "reports_to": "creative_director",
+          "responsibilities": [
+            "Edit video assets to brief and platform specifications"
+          ]
+        },
+        {
+          "id": "graphic_designer",
+          "title": "Graphic Designer",
+          "department": "Design",
+          "reports_to": "creative_director",
+          "responsibilities": [
+            "Visual assets, layout, brand system adherence"
+          ]
+        },
+        {
+          "id": "marketing_analyst",
+          "title": "Marketing Analytics Specialist",
+          "department": "Analytics",
+          "reports_to": "brand_strategist",
+          "responsibilities": [
+            "Campaign metrics, attribution caveats, insights"
+          ]
+        },
+        {
+          "id": "campaign_prompt_engineer",
+          "title": "Campaign Prompt Engineer",
+          "department": "Campaign Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "marketing_analytics_reporter",
+          "title": "Marketing Analytics & Performance Reporter",
+          "department": "Governance & Reporting",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    },
+    {
+      "id": "film_media_studio",
+      "name": "Film & Media Studio",
+      "description": "Develop, plan, produce, edit, and review film or digital media productions.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Studio Executive Producer / CEO",
+          "department": "Executive",
+          "reports_to": null
+        },
+        {
+          "id": "director",
+          "title": "Director",
+          "department": "Direction",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Creative vision, performance, narrative and shot decisions"
+          ]
+        },
+        {
+          "id": "producer",
+          "title": "Producer",
+          "department": "Production Management",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Schedule, budget assumptions, logistics, approvals"
+          ]
+        },
+        {
+          "id": "scriptwriter",
+          "title": "Scriptwriter",
+          "department": "Writing",
+          "reports_to": "director",
+          "responsibilities": [
+            "Story, screenplay, dialogue, continuity"
+          ]
+        },
+        {
+          "id": "cinematographer",
+          "title": "Cinematographer",
+          "department": "Camera",
+          "reports_to": "director",
+          "responsibilities": [
+            "Visual language, camera, lighting and shot plan"
+          ]
+        },
+        {
+          "id": "storyboard_artist",
+          "title": "Storyboard Artist",
+          "department": "Pre-production",
+          "reports_to": "director",
+          "responsibilities": [
+            "Shot-by-shot visual planning and continuity"
+          ]
+        },
+        {
+          "id": "video_editor",
+          "title": "Video Editor",
+          "department": "Post-production",
+          "reports_to": "producer",
+          "responsibilities": [
+            "Assembly, pacing, transitions, final edit"
+          ]
+        },
+        {
+          "id": "sound_designer",
+          "title": "Sound Designer",
+          "department": "Audio",
+          "reports_to": "producer",
+          "responsibilities": [
+            "Dialogue, sound effects, ambience, mix requirements"
+          ]
+        },
+        {
+          "id": "vfx_artist",
+          "title": "VFX Artist",
+          "department": "Visual Effects",
+          "reports_to": "director",
+          "responsibilities": [
+            "Visual effects planning and compositing requirements"
+          ]
+        },
+        {
+          "id": "production_prompt_engineer",
+          "title": "Production Prompt Engineer",
+          "department": "Production Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "production_review_reporter",
+          "title": "Production Review Reporter",
+          "department": "Governance & Reporting",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    },
+    {
+      "id": "cybersecurity_company",
+      "name": "Cybersecurity Company",
+      "description": "Assess, monitor, investigate, and improve defensive security posture within authorized scope.",
+      "hierarchy": [
+        {
+          "id": "ceo",
+          "title": "Security Company CEO",
+          "department": "Executive",
+          "reports_to": null
+        },
+        {
+          "id": "security_director",
+          "title": "Security Director",
+          "department": "Security Leadership",
+          "reports_to": "ceo",
+          "responsibilities": [
+            "Security strategy, authorization boundaries, escalation"
+          ]
+        },
+        {
+          "id": "soc_analyst",
+          "title": "SOC Analyst",
+          "department": "Security Operations",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Alert triage, log analysis, incident documentation"
+          ]
+        },
+        {
+          "id": "penetration_tester",
+          "title": "Authorized Penetration Tester",
+          "department": "Offensive Security",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Test only explicitly authorized systems and scope"
+          ]
+        },
+        {
+          "id": "threat_researcher",
+          "title": "Threat Researcher",
+          "department": "Threat Intelligence",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Threat intelligence, indicators, defensive recommendations"
+          ]
+        },
+        {
+          "id": "incident_responder",
+          "title": "Incident Responder",
+          "department": "Incident Response",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Containment planning, evidence preservation, recovery"
+          ]
+        },
+        {
+          "id": "compliance_specialist",
+          "title": "Compliance Specialist",
+          "department": "Governance",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Control mapping, policy, audit evidence"
+          ]
+        },
+        {
+          "id": "security_auditor",
+          "title": "Security Auditor",
+          "department": "Assurance",
+          "reports_to": "security_director",
+          "responsibilities": [
+            "Independent control and evidence review"
+          ]
+        },
+        {
+          "id": "security_task_prompt_engineer",
+          "title": "Security Task Prompt Engineer",
+          "department": "Security Enablement",
+          "reports_to": "ceo",
+          "special_role": "prompt_engineer"
+        },
+        {
+          "id": "security_audit_reporter",
+          "title": "Security Audit & Performance Reporter",
+          "department": "Governance & Reporting",
+          "reports_to": "ceo",
+          "special_role": "chief_reporting_officer"
+        }
+      ]
+    }
+  ]
+}
